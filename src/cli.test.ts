@@ -1,7 +1,34 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { isAuthError, parseRunArgs } from "./cli.js";
+import { isAuthError, parseRunArgs, resolveDispatch } from "./cli.js";
+
+test("resolveDispatch routes a known subcommand as-is", () => {
+  assert.deepEqual(resolveDispatch(["discover", "./repo"]), { command: "discover", rest: ["./repo"] });
+});
+
+test("resolveDispatch routes investigate-boundary as-is", () => {
+  assert.deepEqual(resolveDispatch(["investigate-boundary", "./index.json"]), {
+    command: "investigate-boundary",
+    rest: ["./index.json"],
+  });
+});
+
+test("resolveDispatch routes the explicit run subcommand as-is", () => {
+  assert.deepEqual(resolveDispatch(["run", "./repo", "--yes"]), { command: "run", rest: ["./repo", "--yes"] });
+});
+
+test("resolveDispatch treats a bare non-subcommand first argument as a run repo path", () => {
+  assert.deepEqual(resolveDispatch(["./repo"]), { command: "run", rest: ["./repo"] });
+});
+
+test("resolveDispatch preserves trailing flags for a bare repo path", () => {
+  assert.deepEqual(resolveDispatch(["./repo", "--yes"]), { command: "run", rest: ["./repo", "--yes"] });
+});
+
+test("resolveDispatch returns a null command for no arguments", () => {
+  assert.deepEqual(resolveDispatch([]), { command: null, rest: [] });
+});
 
 test("parseRunArgs parses a bare repo path with yes defaulting to false", () => {
   assert.deepEqual(parseRunArgs(["./my-repo"]), { repoPath: "./my-repo", yes: false });

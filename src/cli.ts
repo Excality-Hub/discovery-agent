@@ -200,6 +200,20 @@ export function isAuthError(err: unknown): boolean {
   return AUTH_ERROR_SIGNALS.some((signal) => message.includes(signal));
 }
 
+const KNOWN_COMMANDS = ["discover", "investigate-boundary", "run"] as const;
+type KnownCommand = (typeof KNOWN_COMMANDS)[number];
+
+export function resolveDispatch(argv: string[]): { command: KnownCommand | null; rest: string[] } {
+  const [first, ...rest] = argv;
+  if (first === undefined) {
+    return { command: null, rest: [] };
+  }
+  if ((KNOWN_COMMANDS as readonly string[]).includes(first)) {
+    return { command: first as KnownCommand, rest };
+  }
+  return { command: "run", rest: argv };
+}
+
 export function parseRunArgs(rest: string[]): { repoPath: string; yes: boolean } {
   const repoPath = rest[0];
   if (!repoPath || repoPath.startsWith("--")) {
@@ -285,7 +299,7 @@ async function runCommand(repoPath: string, yes: boolean): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const [, , command, ...rest] = process.argv;
+  const { command, rest } = resolveDispatch(process.argv.slice(2));
 
   if (command === "discover") {
     const repoPath = rest[0];
@@ -333,7 +347,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  console.error("usage: discovery-agent <discover|investigate-boundary|run> ...");
+  console.error("usage: discovery-agent <repo_path> [--yes]  (or: discover|investigate-boundary|run ...)");
   process.exit(1);
 }
 
