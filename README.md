@@ -37,14 +37,39 @@ harness/corpus, and `system-map.md` / `risks.md` / `unknowns.md`.
 
 ## Usage
 
+Install once:
+
 ```bash
+npm install -g git+https://github.com/Excality-Hub/discovery-agent.git
+```
+
+Then run it against any local git repo:
+
+```bash
+discovery-agent /path/to/repo
+```
+
+This indexes the repo, then (after a `[Y/n]` confirmation, since this step
+calls Claude) runs the boundary investigation and writes
+`/path/to/repo/.discovery/integration-contracts.md`. Pass `--yes` to skip
+the confirmation prompt for scripted use:
+
+```bash
+discovery-agent /path/to/repo --yes
+```
+
+### Development / power-user usage
+
+Working from a clone, or want the indexer and investigation steps
+separately:
+
+```bash
+git clone git@github.com:Excality-Hub/discovery-agent.git
+cd discovery-agent
 npm install
 
-# One-shot: index, then (after a confirmation prompt) run the boundary
-# investigation + validator, writing integration-contracts.md
+# Same as `discovery-agent <repo_path>` above, run from source:
 npx tsx src/cli.ts run /path/to/repo
-# skip the confirmation prompt (e.g. for scripted use):
-npx tsx src/cli.ts run /path/to/repo --yes
 
 # Layer 1 only: index a repo (no model calls)
 npx tsx src/cli.ts discover /path/to/repo -o /path/to/repo/.discovery/index.json
