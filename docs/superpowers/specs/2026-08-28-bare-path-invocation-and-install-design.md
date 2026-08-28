@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-28
 **Classification:** bounded (brainstormed via `superpowers:brainstorming`)
-**Status:** implemented (code); global-install/README rollout pending
+**Status:** implemented
 
 ## Problem
 
@@ -30,7 +30,7 @@ no subcommand word required for the common case.
    this; git install achieves the same end command.)
 4. **README**: lead with the global-install flow as the primary path; keep
    the clone + `npx tsx` / `discover` / `investigate-boundary` flow as the
-   development/power-user section. *(Not yet applied — pending.)*
+   development/power-user section.
 
 **Out of scope (YAGNI):** no npm registry publish, no rename of
 `run`/`discover`/`investigate-boundary`, no `--help` flag.
