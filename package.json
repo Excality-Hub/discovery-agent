@@ -1,0 +1,37 @@
+{
+  "name": "discovery-agent",
+  "version": "0.1.0",
+  "description": "Discovery agent: verifiable system map, integration contracts, and ranked risks for an unfamiliar codebase.",
+  "type": "module",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Excality-Hub/discovery-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Excality-Hub/discovery-agent/issues"
+  },
+  "homepage": "https://github.com/Excality-Hub/discovery-agent#readme",
+  "bin": {
+    "discovery-agent": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "tsx src/cli.ts",
+    "mcp-server": "tsx src/mcp_server/server.ts",
+    "test": "tsx --test 'src/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.250",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "tree-sitter": "^0.21.1",
+    "tree-sitter-javascript": "^0.23.1",
+    "tree-sitter-typescript": "^0.23.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}
